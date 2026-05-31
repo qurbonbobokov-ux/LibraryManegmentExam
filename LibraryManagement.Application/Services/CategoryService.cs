@@ -20,7 +20,7 @@ namespace LibraryManagement.Application.Services
             return categories.Select(c => MapToDTO(c)).ToList();
         }
 
-        public async Task<CategoryDTO> GetCategoryByIdAsync(int id)
+        public async Task<CategoryDTO?> GetCategoryByIdAsync(int id)
         {
             var category = await _unitOfWork.Categories.GetByIdAsync(id);
             return category != null ? MapToDTO(category) : null;

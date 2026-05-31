@@ -219,6 +219,8 @@ namespace LibraryManagement.Presentation.Controllers
             try
             {
                 var existing = await _bookService.GetBookByIdAsync(id);
+                if (existing == null) return NotFound();
+
                 model.CoverImagePath = coverImage != null
                     ? await SaveCoverImageAsync(coverImage)
                     : existing.CoverImagePath;

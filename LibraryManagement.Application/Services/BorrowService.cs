@@ -32,7 +32,7 @@ namespace LibraryManagement.Application.Services
             return borrows.Select(b => MapToDTO(b)).ToList();
         }
 
-        public async Task<BorrowRecordDTO> GetBorrowByIdAsync(int id)
+        public async Task<BorrowRecordDTO?> GetBorrowByIdAsync(int id)
         {
             var borrow = await _unitOfWork.BorrowRecords.GetByIdAsync(id);
             return borrow != null ? MapToDTO(borrow) : null;
@@ -77,10 +77,13 @@ namespace LibraryManagement.Application.Services
             borrowRecord.Status = "Returned";
 
             var book = await _unitOfWork.Books.GetByIdAsync(borrowRecord.BookId);
-            book.AvailableCopies++;
+            if (book != null)
+            {
+                book.AvailableCopies++;
+                await _unitOfWork.Books.UpdateAsync(book);
+            }
 
             await _unitOfWork.BorrowRecords.UpdateAsync(borrowRecord);
-            await _unitOfWork.Books.UpdateAsync(book);
             await _unitOfWork.SaveChangesAsync();
         }
 

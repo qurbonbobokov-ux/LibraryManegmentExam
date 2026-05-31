@@ -6,7 +6,7 @@ namespace LibraryManagement.Application.Interfaces
     public interface IBookService
     {
         Task<IEnumerable<BookDTO>> GetAllBooksAsync();
-        Task<BookDTO> GetBookByIdAsync(int id);
+        Task<BookDTO?> GetBookByIdAsync(int id);
         Task<IEnumerable<BookDTO>> SearchBooksAsync(string title, int? categoryId);
         Task<IEnumerable<BookDTO>> GetAvailableBooksAsync();
         Task<PagedResult<BookDTO>> SearchBooksPagedAsync(string? title, int? categoryId, int? authorId, bool? availableOnly, string? sortBy, int page, int pageSize);

@@ -20,7 +20,7 @@ namespace LibraryManagement.Application.Services
             return authors.Select(a => MapToDTO(a)).ToList();
         }
 
-        public async Task<AuthorDTO> GetAuthorByIdAsync(int id)
+        public async Task<AuthorDTO?> GetAuthorByIdAsync(int id)
         {
             var author = await _unitOfWork.Authors.GetByIdAsync(id);
             return author != null ? MapToDTO(author) : null;

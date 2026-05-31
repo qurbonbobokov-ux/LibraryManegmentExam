@@ -1,0 +1,168 @@
+LibraryManagement Project - Clean Architecture Structure
+==========================================================
+
+📦 LibraryManagement/
+│
+├── 📂 LibraryManagement.Domain/
+│   ├── 📂 Entities/
+│   │   ├── 📄 Book.cs
+│   │   ├── 📄 Author.cs
+│   │   ├── 📄 Category.cs
+│   │   ├── 📄 BorrowRecord.cs
+│   │   └── 📄 AppUser.cs
+│   │
+│   ├── 📂 Interfaces/
+│   │   ├── 📄 IRepository.cs
+│   │   ├── 📄 IBookRepository.cs
+│   │   ├── 📄 IAuthorRepository.cs
+│   │   ├── 📄 ICategoryRepository.cs
+│   │   ├── 📄 IBorrowRecordRepository.cs
+│   │   └── 📄 IUnitOfWork.cs
+│   │
+│   └── 📄 LibraryManagement.Domain.csproj
+│
+├── 📂 LibraryManagement.Application/
+│   ├── 📂 DTOs/
+│   │   ├── 📄 BookDTO.cs
+│   │   ├── 📄 AuthorDTO.cs
+│   │   ├── 📄 CategoryDTO.cs
+│   │   ├── 📄 BorrowRecordDTO.cs
+│   │   └── 📄 CreateBookDTO.cs
+│   │
+│   ├── 📂 Interfaces/
+│   │   ├── 📄 IBookService.cs
+│   │   ├── 📄 IAuthorService.cs
+│   │   ├── 📄 ICategoryService.cs
+│   │   └── 📄 IBorrowService.cs
+│   │
+│   ├── 📂 Services/
+│   │   ├── 📄 BookService.cs
+│   │   ├── 📄 AuthorService.cs
+│   │   ├── 📄 CategoryService.cs
+│   │   └── 📄 BorrowService.cs
+│   │
+│   ├── 📂 Models/
+│   │   └── 📄 PagedResult.cs
+│   │
+│   └── 📄 LibraryManagement.Application.csproj
+│
+├── 📂 LibraryManagement.Infrastructure/
+│   ├── 📂 Data/
+│   │   └── 📄 AppDbContext.cs
+│   │
+│   ├── 📂 Repositories/
+│   │   ├── 📄 Repository.cs
+│   │   ├── 📄 BookRepository.cs
+│   │   ├── 📄 AuthorRepository.cs
+│   │   ├── 📄 CategoryRepository.cs
+│   │   ├── 📄 BorrowRecordRepository.cs
+│   │   └── 📄 UnitOfWork.cs
+│   │
+│   ├── 📂 Migrations/
+│   │   ├── 📄 20260530171113_InitialCreate.cs
+│   │   ├── 📄 20260530171113_InitialCreate.Designer.cs
+│   │   ├── 📄 20260531060532_AddBookUrl.cs
+│   │   ├── 📄 20260531060532_AddBookUrl.Designer.cs
+│   │   └── 📄 AppDbContextModelSnapshot.cs
+│   │
+│   └── 📄 LibraryManagement.Infrastructure.csproj
+│
+├── 📂 LibraryManagement.Presentation/
+│   ├── 📂 Controllers/
+│   │   ├── 📄 HomeController.cs
+│   │   ├── 📄 BooksController.cs
+│   │   ├── 📄 AuthController.cs
+│   │   └── 📄 AdminController.cs
+│   │
+│   ├── 📂 Views/
+│   │   ├── 📂 Home/
+│   │   ├── 📂 Books/
+│   │   ├── 📂 Auth/
+│   │   ├── 📂 Admin/
+│   │   └── 📂 Shared/
+│   │
+│   ├── 📂 ViewModels/
+│   │   ├── 📄 BookIndexViewModel.cs
+│   │   └── 📄 StatisticsViewModel.cs
+│   │
+│   ├── 📂 wwwroot/
+│   │   ├── 📂 css/
+│   │   ├── 📂 js/
+│   │   ├── 📂 lib/
+│   │   └── 📂 images/
+│   │
+│   ├── 📄 Program.cs
+│   ├── 📄 appsettings.json
+│   ├── 📄 appsettings.Development.json
+│   └── 📄 LibraryManagement.Presentation.csproj
+│
+├── 📄 LibraryManagement.slnx
+├── 📄 ARCHITECTURE.md (Reference guide)
+├── 📄 FOLDER_STRUCTURE.txt (This file)
+└── 📄 .gitignore
+
+==========================================================
+ARCHITECTURE LAYERS
+==========================================================
+
+Layer 1: Domain
+├─ Purpose: Core business logic and rules
+├─ Contains: Entities, Repository Interfaces
+├─ Dependencies: None (independent)
+└─ Files: Entities/*.cs, Interfaces/*.cs
+
+Layer 2: Application
+├─ Purpose: Business logic implementation
+├─ Contains: DTOs, Service Interfaces, Service Implementations
+├─ Dependencies: Domain layer only
+└─ Files: DTOs/*.cs, Interfaces/*.cs, Services/*.cs
+
+Layer 3: Infrastructure
+├─ Purpose: External concerns (database, APIs)
+├─ Contains: DbContext, Repository Implementations
+├─ Dependencies: Domain and Application layers
+└─ Files: Data/*.cs, Repositories/*.cs
+
+Layer 4: Presentation
+├─ Purpose: User interaction (Web UI, API)
+├─ Contains: Controllers, Views, ViewModels
+├─ Dependencies: All layers above
+└─ Files: Controllers/*.cs, Views/*, ViewModels/*.cs
+
+==========================================================
+KEY PRINCIPLES
+==========================================================
+
+✅ Separation of Concerns
+   Each layer has a specific responsibility
+
+✅ Dependency Inversion
+   High-level modules don't depend on low-level modules
+   Both depend on abstractions (interfaces)
+
+✅ Single Responsibility Principle
+   Each class has one reason to change
+
+✅ Open/Closed Principle
+   Open for extension, closed for modification
+
+✅ Testability
+   Services are easily testable with mock repositories
+
+==========================================================
+WHEN ADDING NEW FEATURES
+==========================================================
+
+1. Add Entity → Domain/Entities/
+2. Add Repository Interface → Domain/Interfaces/
+3. Add DTO → Application/DTOs/
+4. Add Service Interface → Application/Interfaces/
+5. Add Service Implementation → Application/Services/
+6. Add Repository Implementation → Infrastructure/Repositories/
+7. Update → Infrastructure/Data/AppDbContext.cs
+8. Create Database Migration
+9. Add Controller → Presentation/Controllers/
+10. Add Views → Presentation/Views/
+11. Add ViewModel → Presentation/ViewModels/ (if needed)
+
+==========================================================

@@ -9,7 +9,7 @@ namespace LibraryManagement.Domain.Entities
         public DateTime? ReturnDate { get; set; }
         public string Status { get; set; } = "Borrowed";
 
-        public AppUser User { get; set; }
-        public Book Book { get; set; }
+        public AppUser? User { get; set; }
+        public Book? Book { get; set; }
     }
 }

@@ -21,7 +21,7 @@ namespace LibraryManagement.Application.Services
             return books.Select(b => MapToDTO(b)).ToList();
         }
 
-        public async Task<BookDTO> GetBookByIdAsync(int id)
+        public async Task<BookDTO?> GetBookByIdAsync(int id)
         {
             var book = await _unitOfWork.Books.GetByIdAsync(id);
             return book != null ? MapToDTO(book) : null;
