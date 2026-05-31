@@ -1,0 +1,304 @@
+@model LibraryManagement.Application.DTOs.BookDTO
+
+@{
+    ViewData["Title"] = $"Reading: {Model.Title}";
+}
+
+<style>
+    .reader-container {
+        background: linear-gradient(135deg, #f5f5f5, #e8e8e8);
+        min-height: 100vh;
+        padding: 20px;
+    }
+
+    .reader-header {
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+        margin-bottom: 20px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .reader-header h1 {
+        margin: 0;
+        color: #2c3e50;
+        font-size: 1.8rem;
+    }
+
+    .reader-controls {
+        display: flex;
+        gap: 10px;
+    }
+
+    .reader-controls button,
+    .reader-controls a {
+        padding: 10px 15px;
+        border: none;
+        border-radius: 8px;
+        background: #3498db;
+        color: white;
+        font-weight: 600;
+        cursor: pointer;
+        text-decoration: none;
+        transition: all 0.3s ease;
+    }
+
+    .reader-controls button:hover,
+    .reader-controls a:hover {
+        background: #2980b9;
+        transform: translateY(-2px);
+    }
+
+    .reader-main {
+        max-width: 900px;
+        margin: 0 auto;
+        background: white;
+        border-radius: 10px;
+        box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+        overflow: hidden;
+    }
+
+    .book-display {
+        padding: 60px 40px;
+        background: #fafafa;
+        min-height: 600px;
+        position: relative;
+    }
+
+    .book-content {
+        background: white;
+        padding: 40px;
+        border-radius: 8px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        line-height: 1.8;
+        font-size: 1.1rem;
+        color: #2c3e50;
+        font-family: 'Georgia', serif;
+    }
+
+    .book-metadata {
+        background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+        color: white;
+        padding: 30px 40px;
+        margin-bottom: 30px;
+    }
+
+    .book-metadata h2 {
+        margin: 0 0 15px 0;
+        font-size: 2rem;
+    }
+
+    .book-metadata-items {
+        display: flex;
+        gap: 30px;
+        flex-wrap: wrap;
+    }
+
+    .metadata-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .metadata-item strong {
+        font-weight: 600;
+    }
+
+    .book-cover {
+        float: left;
+        margin: 0 30px 30px 0;
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    }
+
+    .book-cover img {
+        max-width: 200px;
+        height: auto;
+        display: block;
+    }
+
+    .page-indicator {
+        text-align: center;
+        color: #95a5a6;
+        margin-top: 30px;
+        font-size: 0.95rem;
+    }
+
+    .reader-footer {
+        background: white;
+        padding: 20px;
+        border-top: 1px solid #ecf0f1;
+        text-align: center;
+        color: #7f8c8d;
+    }
+
+    .reading-progress {
+        width: 100%;
+        height: 4px;
+        background: #ecf0f1;
+        border-radius: 2px;
+        overflow: hidden;
+        margin: 20px 0;
+    }
+
+    .progress-bar {
+        width: 33%;
+        height: 100%;
+        background: linear-gradient(90deg, #3498db, #2980b9);
+        border-radius: 2px;
+    }
+
+    .share-buttons {
+        margin-top: 30px;
+        padding: 20px;
+        background: #f8f9fa;
+        border-radius: 8px;
+        text-align: center;
+    }
+
+    .share-buttons a {
+        display: inline-block;
+        margin: 0 10px;
+        padding: 10px 15px;
+        background: #3498db;
+        color: white;
+        border-radius: 6px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.3s ease;
+    }
+
+    .share-buttons a:hover {
+        background: #2980b9;
+        transform: translateY(-2px);
+    }
+
+    .clearfix::after {
+        content: "";
+        display: table;
+        clear: both;
+    }
+</style>
+
+<div class="reader-container">
+    <div class="reader-header">
+        <div>
+            <h1><i class="bi bi-book-half"></i> Book Reader</h1>
+            <p style="margin: 5px 0 0 0; color: #7f8c8d;">@Model.Title</p>
+        </div>
+        <div class="reader-controls">
+            <a href="/books/details/@Model.Id"><i class="bi bi-info-circle"></i> Details</a>
+            <a href="/books"><i class="bi bi-arrow-left"></i> Back</a>
+        </div>
+    </div>
+
+    <div class="reader-main">
+        <div class="book-metadata">
+            <h2>@Model.Title</h2>
+            <div class="book-metadata-items">
+                <div class="metadata-item">
+                    <i class="bi bi-person"></i>
+                    <strong>@Model.AuthorName</strong>
+                </div>
+                <div class="metadata-item">
+                    <i class="bi bi-tag"></i>
+                    <strong>@Model.CategoryName</strong>
+                </div>
+                <div class="metadata-item">
+                    <i class="bi bi-calendar"></i>
+                    <strong>@Model.PublishedDate.Year</strong>
+                </div>
+            </div>
+        </div>
+
+        <div class="book-display">
+            <div class="book-content clearfix">
+                @if (!string.IsNullOrEmpty(Model.CoverImagePath))
+                {
+                    <div class="book-cover">
+                        <img src="@Model.CoverImagePath" alt="@Model.Title" />
+                    </div>
+                }
+
+                <h3 style="color: #2c3e50; margin-top: 0;">@Model.Title</h3>
+
+                <p style="font-style: italic; color: #7f8c8d; margin-bottom: 20px;">
+                    By <strong>@Model.AuthorName</strong>
+                </p>
+
+                <h4 style="color: #34495e; margin-top: 30px;">About This Book</h4>
+                <p>@Model.Description</p>
+
+                <h4 style="color: #34495e; margin-top: 30px;">Publication Details</h4>
+                <ul style="color: #2c3e50;">
+                    <li><strong>ISBN:</strong> @Model.ISBN</li>
+                    <li><strong>Category:</strong> @Model.CategoryName</li>
+                    <li><strong>Published:</strong> @Model.PublishedDate.ToString("MMMM dd, yyyy")</li>
+                    <li><strong>Total Copies:</strong> @Model.TotalCopies</li>
+                    <li><strong>Available Copies:</strong> @Model.AvailableCopies</li>
+                </ul>
+
+                <div class="share-buttons">
+                    <strong style="display: block; margin-bottom: 10px;">Actions</strong>
+                    @if (!string.IsNullOrEmpty(Model.BookUrl))
+                    {
+                        <a href="@Model.BookUrl" target="_blank">
+                            <i class="bi bi-book-half"></i> Read Online
+                        </a>
+                    }
+                    <a href="javascript:void(0);" onclick="shareBook()">
+                        <i class="bi bi-share"></i> Share
+                    </a>
+                    <a href="javascript:void(0);" onclick="printBook()">
+                        <i class="bi bi-printer"></i> Print
+                    </a>
+                    @if (Model.AvailableCopies > 0)
+                    {
+                        <form action="/books/borrow" method="post" style="display: inline;">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="bookId" value="@Model.Id" />
+                            <button type="submit" style="background: #27ae60; border: none; padding: 10px 15px; color: white; border-radius: 6px; font-weight: 600; cursor: pointer; margin: 0 10px;">
+                                <i class="bi bi-bookmark-plus"></i> Borrow This Book
+                            </button>
+                        </form>
+                    }
+                </div>
+            </div>
+
+            <div class="reading-progress">
+                <div class="progress-bar"></div>
+            </div>
+        </div>
+
+        <div class="reader-footer">
+            <p>Page 1 of 1 · Reading Progress: 33%</p>
+            <small>This is a preview of the book. To read the full content, please borrow this book from the library.</small>
+        </div>
+    </div>
+</div>
+
+<script>
+    function shareBook() {
+        const title = '@Model.Title';
+        const author = '@Model.AuthorName';
+        const text = `Check out "${title}" by ${author} in our Library Management System!`;
+
+        if (navigator.share) {
+            navigator.share({
+                title: title,
+                text: text,
+                url: window.location.href
+            });
+        } else {
+            alert(`Share "${title}"\n\n${text}`);
+        }
+    }
+
+    function printBook() {
+        window.print();
+    }
+</script>

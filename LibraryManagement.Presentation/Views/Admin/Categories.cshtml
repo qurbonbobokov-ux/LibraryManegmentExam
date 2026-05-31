@@ -1,0 +1,136 @@
+@model IEnumerable<LibraryManagement.Application.DTOs.CategoryDTO>
+
+@{
+    ViewData["Title"] = "Manage Categories";
+}
+
+<style>
+    .list-container {
+        background: white;
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+    .list-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 30px;
+    }
+
+    .list-header h2 {
+        color: #2c3e50;
+        font-weight: 700;
+    }
+
+    .btn-add {
+        background: linear-gradient(135deg, #27ae60, #229954);
+        color: white;
+        border: none;
+        padding: 12px 20px;
+        border-radius: 8px;
+        font-weight: 600;
+        cursor: pointer;
+        text-decoration: none;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    thead {
+        background: #f8f9fa;
+    }
+
+    th {
+        padding: 15px;
+        text-align: left;
+        font-weight: 600;
+        color: #2c3e50;
+        border-bottom: 2px solid #ecf0f1;
+    }
+
+    td {
+        padding: 15px;
+        border-bottom: 1px solid #ecf0f1;
+    }
+
+    tbody tr:hover {
+        background: #f8f9fa;
+    }
+
+    .action-buttons {
+        display: flex;
+        gap: 8px;
+    }
+
+    .btn-sm {
+        padding: 8px 12px;
+        border: none;
+        border-radius: 6px;
+        font-weight: 600;
+        cursor: pointer;
+        text-decoration: none;
+        font-size: 0.9rem;
+    }
+
+    .btn-edit {
+        background: #f39c12;
+        color: white;
+    }
+
+    .btn-delete {
+        background: #e74c3c;
+        color: white;
+    }
+</style>
+
+<div class="list-container">
+    <div class="list-header">
+        <h2><i class="bi bi-tag"></i> Categories</h2>
+        <a href="/admin/createcategory" class="btn-add">
+            <i class="bi bi-plus-circle"></i> Add Category
+        </a>
+    </div>
+
+    @if (Model?.Any() == true)
+    {
+        <table>
+            <thead>
+                <tr>
+                    <th><i class="bi bi-tag"></i> Name</th>
+                    <th><i class="bi bi-file-text"></i> Description</th>
+                    <th style="width: 120px;">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var category in Model)
+                {
+                    <tr>
+                        <td><strong>@category.Name</strong></td>
+                        <td>@category.Description</td>
+                        <td>
+                            <div class="action-buttons">
+                                <a href="/admin/editcategory/@category.Id" class="btn-sm btn-edit">
+                                    <i class="bi bi-pencil"></i> Edit
+                                </a>
+                                <a href="/admin/deletecategory/@category.Id" class="btn-sm btn-delete">
+                                    <i class="bi bi-trash"></i> Delete
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+    else
+    {
+        <div style="text-align: center; padding: 60px 20px; color: #7f8c8d;">
+            <i class="bi bi-inbox" style="font-size: 3rem; color: #bdc3c7;"></i>
+            <p style="font-size: 1.1rem; margin-top: 15px;">No categories found</p>
+        </div>
+    }
+</div>

@@ -1,0 +1,373 @@
+@model LibraryManagement.Presentation.ViewModels.BookIndexViewModel
+
+@{
+    ViewData["Title"] = "Books Catalog";
+}
+
+<style>
+    .search-section {
+        background: white;
+        padding: 30px;
+        border-radius: 10px;
+        margin-bottom: 30px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+
+    .book-card {
+        transition: all 0.3s ease;
+        border: none;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        border-radius: 10px;
+        overflow: hidden;
+        height: 100%;
+    }
+
+    .book-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    }
+
+    .book-card .card-img-top {
+        background: linear-gradient(135deg, #3498db, #2980b9);
+        height: 200px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 3rem;
+    }
+
+    .book-card .card-body {
+        padding: 15px;
+    }
+
+    .book-title {
+        font-weight: 700;
+        color: #2c3e50;
+        min-height: 50px;
+        display: flex;
+        align-items: center;
+    }
+
+    .book-author {
+        color: #7f8c8d;
+        font-size: 0.95rem;
+        margin-bottom: 8px;
+    }
+
+    .book-category {
+        display: inline-block;
+        background: #ecf0f1;
+        color: #3498db;
+        padding: 4px 10px;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        margin-bottom: 10px;
+    }
+
+    .availability-badge {
+        font-weight: 600;
+        padding: 8px 12px;
+        border-radius: 20px;
+        margin-top: 10px;
+    }
+
+    .availability-available {
+        background: #d5f4e6;
+        color: #27ae60;
+    }
+
+    .availability-unavailable {
+        background: #fadbd8;
+        color: #c0392b;
+    }
+
+    .book-actions {
+        display: flex;
+        gap: 8px;
+        margin-top: 10px;
+    }
+
+    .book-actions .btn {
+        flex: 1;
+        padding: 8px 12px;
+        font-size: 0.9rem;
+    }
+
+    .filter-badge {
+        display: inline-block;
+        background: #3498db;
+        color: white;
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-size: 0.9rem;
+        margin-right: 8px;
+    }
+
+    .filter-badge .btn-close {
+        margin-left: 8px;
+        filter: brightness(0) invert(1);
+    }
+
+    .no-books {
+        text-align: center;
+        padding: 60px 20px;
+        background: white;
+        border-radius: 10px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+
+    .no-books i {
+        font-size: 4rem;
+        color: #bdc3c7;
+        margin-bottom: 20px;
+    }
+
+    .sort-section {
+        margin-top: 20px;
+        padding-top: 20px;
+        border-top: 1px solid #ecf0f1;
+    }
+</style>
+
+<div class="container-fluid">
+    <h2 class="mb-4"><i class="bi bi-journal"></i> Books Catalog</h2>
+
+    <div class="search-section">
+        <form method="get" class="row g-3">
+            <div class="col-md-4">
+                <label class="form-label"><i class="bi bi-search"></i> Search by Title</label>
+                <input type="text" class="form-control search-box" name="search" placeholder="Search books by title..." value="@Model?.SearchTitle">
+            </div>
+            <div class="col-md-3">
+                <label class="form-label"><i class="bi bi-tag"></i> Filter by Category</label>
+                <select class="form-select search-box" name="categoryId">
+                    <option value="">All Categories</option>
+                    @foreach (var category in Model?.Categories ?? new List<LibraryManagement.Application.DTOs.CategoryDTO>())
+                    {
+                        <option value="@category.Id" selected="@(Model?.SelectedCategory == category.Id)">
+                            @category.Name
+                        </option>
+                    }
+                </select>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label"><i class="bi bi-person"></i> Filter by Author</label>
+                <select class="form-select search-box" name="authorId">
+                    <option value="">All Authors</option>
+                    @foreach (var author in Model?.Authors ?? new List<LibraryManagement.Application.DTOs.AuthorDTO>())
+                    {
+                        <option value="@author.Id" selected="@(Model?.SelectedAuthor == author.Id)">
+                            @author.Name
+                        </option>
+                    }
+                </select>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">&nbsp;</label>
+                <button type="submit" class="btn btn-primary w-100">
+                    <i class="bi bi-search"></i> Search
+                </button>
+            </div>
+        </form>
+
+        <div class="row g-3 mt-2">
+            <div class="col-md-3">
+                <label class="form-label"><i class="bi bi-check2-circle"></i> Availability</label>
+                <select class="form-select search-box" name="availableOnly" onchange="this.form.submit()">
+                    <option value="false" selected="@(!Model?.AvailableOnly)">All Books</option>
+                    <option value="true" selected="@(Model?.AvailableOnly)">Available Only</option>
+                </select>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label"><i class="bi bi-arrow-down-up"></i> Sort By</label>
+                <select class="form-select search-box" name="sortBy" onchange="this.form.submit()">
+                    <option value="">Default</option>
+                    <option value="title_asc" selected="@(Model?.SortBy == "title_asc")">Title (A-Z)</option>
+                    <option value="title_desc" selected="@(Model?.SortBy == "title_desc")">Title (Z-A)</option>
+                    <option value="newest" selected="@(Model?.SortBy == "newest")">Newest First</option>
+                    <option value="oldest" selected="@(Model?.SortBy == "oldest")">Oldest First</option>
+                </select>
+            </div>
+        </div>
+
+        @if (!string.IsNullOrEmpty(Model?.SearchTitle) || Model?.SelectedCategory.HasValue == true || Model?.SelectedAuthor.HasValue == true || (Model?.AvailableOnly ?? false))
+        {
+            <div class="sort-section">
+                <strong>Active Filters:</strong>
+                @if (!string.IsNullOrEmpty(Model?.SearchTitle))
+                {
+                    <span class="filter-badge">
+                        Title: "@Model.SearchTitle"
+                    </span>
+                }
+                @if (Model?.SelectedCategory.HasValue == true)
+                {
+                    var categoryName = Model?.Categories?.FirstOrDefault(c => c.Id == Model.SelectedCategory)?.Name ?? "Unknown";
+                    <span class="filter-badge">
+                        Category: "@categoryName"
+                    </span>
+                }
+                @if (Model?.SelectedAuthor.HasValue == true)
+                {
+                    var authorName = Model?.Authors?.FirstOrDefault(a => a.Id == Model.SelectedAuthor)?.Name ?? "Unknown";
+                    <span class="filter-badge">
+                        Author: "@authorName"
+                    </span>
+                }
+                @if (Model?.AvailableOnly ?? false)
+                {
+                    <span class="filter-badge">
+                        Available Only
+                    </span>
+                }
+            </div>
+        }
+    </div>
+
+    @if (Model?.Books?.Any() == true)
+    {
+        <div class="row">
+            @foreach (var book in Model.Books)
+            {
+                <div class="col-xl-3 col-lg-4 col-md-6 col-sm-12 mb-4">
+                    <div class="card book-card">
+                        @if (!string.IsNullOrEmpty(book.CoverImagePath))
+                        {
+                            <img src="@book.CoverImagePath" class="card-img-top" alt="@book.Title" style="height: 200px; object-fit: cover;">
+                        }
+                        else
+                        {
+                            <div class="card-img-top">
+                                <i class="bi bi-journal-text"></i>
+                            </div>
+                        }
+                        <div class="card-body">
+                            <h5 class="book-title" title="@book.Title">@book.Title</h5>
+                            <p class="book-author">
+                                <strong>Author:</strong> @book.AuthorName
+                            </p>
+                            <span class="book-category">@book.CategoryName</span>
+                            <p class="text-muted" style="font-size: 0.9rem; margin: 8px 0;">
+                                <i class="bi bi-calendar"></i> @book.PublishedDate.Year
+                            </p>
+                            <div class="availability-badge @(book.AvailableCopies > 0 ? "availability-available" : "availability-unavailable")">
+                                <i class="bi @(book.AvailableCopies > 0 ? "bi-check-circle" : "bi-x-circle")"></i>
+                                @if (book.AvailableCopies > 0)
+                                {
+                                    <span>@book.AvailableCopies Available</span>
+                                }
+                                else
+                                {
+                                    <span>Not Available</span>
+                                }
+                            </div>
+                            <div class="book-actions">
+                                <a href="/books/details/@book.Id" class="btn btn-sm btn-info">
+                                    <i class="bi bi-eye"></i> Details
+                                </a>
+                                @if (book.AvailableCopies > 0)
+                                {
+                                    <form action="/books/borrow" method="post" style="flex: 1;">
+                                        <input type="hidden" name="bookId" value="@book.Id" />
+                                        @Html.AntiForgeryToken()
+                                        <button type="submit" class="btn btn-sm btn-success w-100">
+                                            <i class="bi bi-bookmark-plus"></i> Borrow
+                                        </button>
+                                    </form>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+
+        @if (Model.TotalPages > 1)
+        {
+            <nav aria-label="Pagination">
+                <ul class="pagination justify-content-center mt-5">
+                    @if (Model.CurrentPage > 1)
+                    {
+                        <li class="page-item">
+                            <a class="page-link" href="@($"/books?search={Model.SearchTitle}&categoryId={Model.SelectedCategory}&authorId={Model.SelectedAuthor}&availableOnly={Model.AvailableOnly}&sortBy={Model.SortBy}&page=1")">
+                                <i class="bi bi-skip-start"></i> First
+                            </a>
+                        </li>
+                        <li class="page-item">
+                            <a class="page-link" href="@($"/books?search={Model.SearchTitle}&categoryId={Model.SelectedCategory}&authorId={Model.SelectedAuthor}&availableOnly={Model.AvailableOnly}&sortBy={Model.SortBy}&page={Model.CurrentPage - 1}")">
+                                <i class="bi bi-chevron-left"></i> Previous
+                            </a>
+                        </li>
+                    }
+
+                    @for (int i = 1; i <= Model.TotalPages; i++)
+                    {
+                        @if (i >= Model.CurrentPage - 2 && i <= Model.CurrentPage + 2)
+                        {
+                            @if (i == Model.CurrentPage)
+                            {
+                                <li class="page-item active">
+                                    <span class="page-link">@i <span class="sr-only">(current)</span></span>
+                                </li>
+                            }
+                            else
+                            {
+                                <li class="page-item">
+                                    <a class="page-link" href="@($"/books?search={Model.SearchTitle}&categoryId={Model.SelectedCategory}&authorId={Model.SelectedAuthor}&availableOnly={Model.AvailableOnly}&sortBy={Model.SortBy}&page={i}")">
+                                        @i
+                                    </a>
+                                </li>
+                            }
+                        }
+                        else if (i == Model.CurrentPage - 3 || i == Model.CurrentPage + 3)
+                        {
+                            <li class="page-item disabled">
+                                <span class="page-link">...</span>
+                            </li>
+                        }
+                    }
+
+                    @if (Model.CurrentPage < Model.TotalPages)
+                    {
+                        <li class="page-item">
+                            <a class="page-link" href="@($"/books?search={Model.SearchTitle}&categoryId={Model.SelectedCategory}&authorId={Model.SelectedAuthor}&availableOnly={Model.AvailableOnly}&sortBy={Model.SortBy}&page={Model.CurrentPage + 1}")">
+                                Next <i class="bi bi-chevron-right"></i>
+                            </a>
+                        </li>
+                        <li class="page-item">
+                            <a class="page-link" href="@($"/books?search={Model.SearchTitle}&categoryId={Model.SelectedCategory}&authorId={Model.SelectedAuthor}&availableOnly={Model.AvailableOnly}&sortBy={Model.SortBy}&page={Model.TotalPages}")">
+                                Last <i class="bi bi-skip-end"></i>
+                            </a>
+                        </li>
+                    }
+                </ul>
+            </nav>
+
+            <div class="text-center mt-3 text-muted">
+                <small>Showing @((Model.CurrentPage - 1) * Model.PageSize + 1) to @Math.Min(Model.CurrentPage * Model.PageSize, Model.TotalCount) of @Model.TotalCount books</small>
+            </div>
+        }
+    }
+    else
+    {
+        <div class="no-books">
+            <i class="bi bi-search"></i>
+            <h4>No Books Found</h4>
+            <p>We couldn't find any books matching your search criteria.</p>
+            <a href="/books" class="btn btn-primary">
+                <i class="bi bi-arrow-left"></i> View All Books
+            </a>
+        </div>
+    }
+
+    @if (User?.IsInRole("Admin") == true)
+    {
+        <div class="mt-5">
+            <a href="/books/create" class="btn btn-success btn-lg">
+                <i class="bi bi-plus-circle"></i> Add New Book
+            </a>
+        </div>
+    }
+</div>

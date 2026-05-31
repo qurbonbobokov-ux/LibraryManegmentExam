@@ -1,0 +1,521 @@
+﻿@model LibraryManagement.Presentation.ViewModels.StatisticsViewModel
+
+@{
+    ViewData["Title"] = "Home - LibraryHub";
+}
+
+<style>
+    .hero-banner {
+        background: linear-gradient(135deg, #1a73e8 0%, #1557b0 100%);
+        color: white;
+        padding: 4rem 2rem;
+        border-radius: 12px;
+        margin-bottom: 3rem;
+        text-align: center;
+    }
+
+    .hero-banner h1 {
+        font-size: 2.5rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
+        letter-spacing: -1px;
+    }
+
+    .hero-banner p {
+        font-size: 1.1rem;
+        opacity: 0.95;
+        margin-bottom: 0;
+    }
+
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1.5rem;
+        margin-bottom: 3rem;
+    }
+
+    .stat-card {
+        background: white;
+        border: 1px solid var(--neutral-200);
+        border-radius: 10px;
+        padding: 1.5rem;
+        text-align: center;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .stat-card:hover {
+        box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+        transform: translateY(-4px);
+    }
+
+    .stat-icon {
+        font-size: 2rem;
+        margin-bottom: 0.75rem;
+        display: inline-block;
+    }
+
+    .stat-icon.primary { color: #1a73e8; }
+    .stat-icon.success { color: #34a853; }
+    .stat-icon.danger { color: #d33827; }
+    .stat-icon.warning { color: #fbbc04; }
+
+    .stat-value {
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: var(--neutral-900);
+        margin: 0.5rem 0;
+    }
+
+    .stat-label {
+        font-size: 0.9rem;
+        color: var(--neutral-500);
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        font-weight: 600;
+    }
+
+    .welcome-card {
+        background: white;
+        border: 1px solid var(--neutral-200);
+        border-radius: 10px;
+        padding: 1.5rem;
+        margin-bottom: 2rem;
+    }
+
+    .welcome-card h3 {
+        font-size: 1.3rem;
+        font-weight: 700;
+        color: var(--neutral-900);
+        margin-bottom: 0.5rem;
+    }
+
+    .quick-actions {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+        gap: 1rem;
+        margin-top: 1.5rem;
+    }
+
+    .action-btn {
+        background: white;
+        border: 1px solid var(--neutral-300);
+        border-radius: 8px;
+        padding: 1rem;
+        text-decoration: none;
+        text-align: center;
+        transition: all 0.3s ease;
+        cursor: pointer;
+        font-weight: 600;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.75rem;
+        color: var(--neutral-700);
+    }
+
+    .action-btn i {
+        font-size: 1.8rem;
+    }
+
+    .action-btn:hover {
+        border-color: var(--primary);
+        color: var(--primary);
+        background: #dbeafe;
+        transform: translateY(-2px);
+        text-decoration: none;
+    }
+
+    .features-section {
+        margin-top: 3rem;
+    }
+
+    .section-title {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--neutral-900);
+        margin-bottom: 1.5rem;
+    }
+
+    .features-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 1.5rem;
+    }
+
+    .feature-card {
+        background: white;
+        border: 1px solid var(--neutral-200);
+        border-radius: 10px;
+        padding: 1.5rem;
+        transition: all 0.3s ease;
+    }
+
+    .feature-card:hover {
+        box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+        transform: translateY(-4px);
+    }
+
+    .feature-icon {
+        font-size: 2.2rem;
+        color: var(--primary);
+        margin-bottom: 1rem;
+    }
+
+    .feature-card h5 {
+        font-size: 1rem;
+        font-weight: 700;
+        color: var(--neutral-900);
+        margin-bottom: 0.5rem;
+    }
+
+    .feature-card p {
+        color: var(--neutral-500);
+        font-size: 0.9rem;
+        margin-bottom: 0;
+    }
+
+    .feature-link {
+        text-decoration: none;
+        color: inherit;
+        cursor: pointer;
+    }
+
+    .feature-link:hover {
+        color: inherit;
+        text-decoration: none;
+    }
+
+    .feature-link:hover h5 {
+        color: var(--primary);
+    }
+
+    .feature-link:hover .feature-icon {
+        transform: scale(1.1) rotate(5deg);
+    }
+
+    .books-showcase {
+        margin-top: 4rem;
+        padding-top: 3rem;
+        border-top: 1px solid var(--neutral-200);
+    }
+
+    .books-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+        gap: 1.5rem;
+    }
+
+    .book-card {
+        background: white;
+        border: 1px solid var(--neutral-200);
+        border-radius: 10px;
+        overflow: hidden;
+        transition: all 0.3s ease;
+    }
+
+    .book-card:hover {
+        box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.15);
+        transform: translateY(-4px);
+    }
+
+    .book-cover {
+        width: 100%;
+        height: 220px;
+        background: linear-gradient(135deg, #1a73e8 0%, #1557b0 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 3rem;
+        overflow: hidden;
+    }
+
+    .book-cover img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .book-details {
+        padding: 1rem;
+    }
+
+    .book-title {
+        font-weight: 700;
+        color: var(--neutral-900);
+        font-size: 0.95rem;
+        margin-bottom: 0.25rem;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .book-author {
+        color: var(--neutral-500);
+        font-size: 0.85rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .book-category {
+        display: inline-block;
+        background: #dbeafe;
+        color: var(--primary);
+        padding: 0.25rem 0.6rem;
+        border-radius: 20px;
+        font-size: 0.75rem;
+        font-weight: 600;
+    }
+
+    .book-actions {
+        display: flex;
+        gap: 0.5rem;
+        margin-top: 0.75rem;
+    }
+
+    .book-action {
+        flex: 1;
+        padding: 0.5rem;
+        border: none;
+        border-radius: 6px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        cursor: pointer;
+        text-decoration: none;
+        text-align: center;
+        transition: all 0.2s ease;
+        color: white;
+    }
+
+    .book-action.view {
+        background: var(--primary);
+    }
+
+    .book-action.view:hover {
+        background: var(--primary-dark);
+    }
+
+    .book-action.borrow {
+        background: var(--secondary);
+    }
+
+    .book-action.borrow:hover {
+        background: #2d8659;
+    }
+
+    .auth-cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+        margin-top: 2rem;
+    }
+
+    .auth-card {
+        background: white;
+        border: 1px solid var(--neutral-200);
+        border-radius: 10px;
+        padding: 2rem;
+        text-align: center;
+    }
+
+    .auth-card h3 {
+        font-size: 1.3rem;
+        font-weight: 700;
+        color: var(--neutral-900);
+        margin-bottom: 1rem;
+    }
+
+    .auth-card p {
+        color: var(--neutral-500);
+        margin-bottom: 1.5rem;
+        font-size: 0.95rem;
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 3rem 1rem;
+    }
+
+    .empty-state i {
+        font-size: 3rem;
+        color: var(--neutral-300);
+        margin-bottom: 1rem;
+    }
+
+    .empty-state p {
+        color: var(--neutral-500);
+        font-size: 0.95rem;
+    }
+</style>
+
+<div class="hero-banner">
+    <h1><i class="bi bi-book-half"></i> Welcome to LibraryHub</h1>
+    <p>Your intelligent library management platform</p>
+</div>
+
+@if (Context.Session.GetString("UserName") != null)
+{
+    <div class="welcome-card">
+        <h3><i class="bi bi-hand-thumbs-up"></i> Welcome back, @Context.Session.GetString("UserName")!</h3>
+        <p style="color: var(--neutral-500); margin: 0;">Manage your library collection with ease</p>
+
+        <div class="quick-actions">
+            <a href="/books" class="action-btn">
+                <i class="bi bi-search"></i> Browse Books
+            </a>
+            <a href="/books/mybooks" class="action-btn">
+                <i class="bi bi-bookmark"></i> My Books
+            </a>
+            @if (Context.Session.GetString("UserRole") == "Admin")
+            {
+                <a href="/admin/statistics" class="action-btn">
+                    <i class="bi bi-graph-up"></i> Dashboard
+                </a>
+                <a href="/books/create" class="action-btn">
+                    <i class="bi bi-plus-circle"></i> Add Book
+                </a>
+            }
+        </div>
+    </div>
+
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-icon primary"><i class="bi bi-book"></i></div>
+            <div class="stat-label">Total Books</div>
+            <div class="stat-value">@Model?.TotalBooks</div>
+            <p style="font-size: 0.85rem; color: var(--neutral-400); margin: 0;">in collection</p>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon success"><i class="bi bi-check-circle"></i></div>
+            <div class="stat-label">Available</div>
+            <div class="stat-value" style="color: var(--secondary);">@Model?.AvailableBooks</div>
+            <p style="font-size: 0.85rem; color: var(--neutral-400); margin: 0;">ready to borrow</p>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon danger"><i class="bi bi-hand-index"></i></div>
+            <div class="stat-label">Borrowed</div>
+            <div class="stat-value" style="color: var(--danger);">@Model?.BorrowedBooks</div>
+            <p style="font-size: 0.85rem; color: var(--neutral-400); margin: 0;">currently out</p>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon warning"><i class="bi bi-person"></i></div>
+            <div class="stat-label">Active Borrows</div>
+            <div class="stat-value" style="color: var(--warning);">@Model?.ActiveBorrows</div>
+            <p style="font-size: 0.85rem; color: var(--neutral-400); margin: 0;">ongoing</p>
+        </div>
+    </div>
+
+    <div class="features-section">
+        <h2 class="section-title"><i class="bi bi-lightbulb"></i> Platform Features</h2>
+        <div class="features-grid">
+            <a href="/books" class="feature-card feature-link">
+                <div class="feature-icon"><i class="bi bi-search"></i></div>
+                <h5>Smart Search</h5>
+                <p>Find books by title, author, or category with instant results</p>
+            </a>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="bi bi-shield-check"></i></div>
+                <h5>Secure Access</h5>
+                <p>Role-based authentication and data protection</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="bi bi-lightning"></i></div>
+                <h5>Real-time Updates</h5>
+                <p>Live inventory tracking and availability status</p>
+            </div>
+            @if (Context.Session.GetString("UserRole") == "Admin")
+            {
+                <a href="/admin/statistics" class="feature-card feature-link">
+                    <div class="feature-icon"><i class="bi bi-graph-up"></i></div>
+                    <h5>Analytics Dashboard</h5>
+                    <p>Comprehensive statistics and reporting tools</p>
+                </a>
+            }
+            else
+            {
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="bi bi-graph-up"></i></div>
+                    <h5>Analytics Dashboard</h5>
+                    <p>Comprehensive statistics and reporting tools</p>
+                </div>
+            }
+        </div>
+    </div>
+
+    @if (Model?.Books != null && Model.Books.Count > 0)
+    {
+        <div class="books-showcase">
+            <h2 class="section-title"><i class="bi bi-collection"></i> Featured Books</h2>
+            <div class="books-grid">
+                @foreach (var book in Model.Books.Take(6))
+                {
+                    <div class="book-card">
+                        <div class="book-cover">
+                            @if (!string.IsNullOrEmpty(book.CoverImagePath))
+                            {
+                                <img src="@book.CoverImagePath" alt="@book.Title" />
+                            }
+                            else
+                            {
+                                <i class="bi bi-journal-text"></i>
+                            }
+                        </div>
+                        <div class="book-details">
+                            <div class="book-title" title="@book.Title">@book.Title</div>
+                            <div class="book-author">@book.AuthorName</div>
+                            <span class="book-category">@book.CategoryName</span>
+                            <div class="book-actions">
+                                <a href="/books/@book.Id" class="book-action view">
+                                    <i class="bi bi-eye"></i> View
+                                </a>
+                                <a href="/books/borrow/@book.Id" class="book-action borrow">
+                                    <i class="bi bi-download"></i> Borrow
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    }
+}
+else
+{
+    <div class="auth-cards">
+        <div class="auth-card">
+            <h3><i class="bi bi-box-arrow-in-right"></i> Existing User?</h3>
+            <p>Sign in to your account to browse and borrow from our collection of books.</p>
+            <a href="/auth/login" class="btn btn-primary w-100">Login to Your Account</a>
+        </div>
+        <div class="auth-card">
+            <h3><i class="bi bi-person-plus"></i> New User?</h3>
+            <p>Create a new account to access our library and start exploring thousands of books.</p>
+            <a href="/auth/register" class="btn btn-success w-100">Create New Account</a>
+        </div>
+    </div>
+
+    <div class="features-section" style="margin-top: 4rem;">
+        <h2 class="section-title"><i class="bi bi-star"></i> Why Choose LibraryHub?</h2>
+        <div class="features-grid">
+            <a href="/auth/login" class="feature-card feature-link">
+                <div class="feature-icon"><i class="bi bi-book-half"></i></div>
+                <h5>Vast Collection</h5>
+                <p>Access thousands of books across multiple categories and genres</p>
+            </a>
+            <a href="/auth/login" class="feature-card feature-link">
+                <div class="feature-icon"><i class="bi bi-bookmark"></i></div>
+                <h5>Easy Borrowing</h5>
+                <p>Simple one-click borrowing process for all users</p>
+            </a>
+            <a href="/auth/register" class="feature-card feature-link">
+                <div class="feature-icon"><i class="bi bi-person-circle"></i></div>
+                <h5>Personal Profile</h5>
+                <p>Track your borrowing history and current books</p>
+            </a>
+            <a href="/auth/login" class="feature-card feature-link">
+                <div class="feature-icon"><i class="bi bi-clock"></i></div>
+                <h5>24/7 Access</h5>
+                <p>Browse and manage your account anytime, anywhere</p>
+            </a>
+        </div>
+    </div>
+}

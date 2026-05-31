@@ -1,0 +1,217 @@
+@{
+    ViewData["Title"] = "Login";
+}
+
+<style>
+    .auth-container {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 600px;
+    }
+
+    .auth-card {
+        width: 100%;
+        max-width: 450px;
+        background: white;
+        border-radius: 15px;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        overflow: hidden;
+    }
+
+    .auth-header {
+        background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+        color: white;
+        padding: 40px 30px;
+        text-align: center;
+    }
+
+    .auth-header h2 {
+        font-size: 2rem;
+        font-weight: 700;
+        margin-bottom: 10px;
+    }
+
+    .auth-header p {
+        opacity: 0.9;
+        margin-bottom: 0;
+    }
+
+    .auth-body {
+        padding: 40px 30px;
+    }
+
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+    .form-label {
+        font-weight: 600;
+        color: #2c3e50;
+        margin-bottom: 8px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .form-control {
+        border: 2px solid #ecf0f1;
+        border-radius: 8px;
+        padding: 12px 15px;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+    }
+
+    .form-control:focus {
+        border-color: #3498db;
+        box-shadow: 0 0 15px rgba(52, 152, 219, 0.3);
+    }
+
+    .btn-login {
+        width: 100%;
+        padding: 12px;
+        background: linear-gradient(135deg, #3498db, #2980b9);
+        border: none;
+        border-radius: 8px;
+        color: white;
+        font-weight: 600;
+        font-size: 1.1rem;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        margin-top: 20px;
+    }
+
+    .btn-login:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(52, 152, 219, 0.3);
+    }
+
+    .auth-footer {
+        background: #f8f9fa;
+        padding: 20px 30px;
+        text-align: center;
+    }
+
+    .auth-footer p {
+        margin-bottom: 0;
+        color: #7f8c8d;
+    }
+
+    .auth-footer a {
+        color: #3498db;
+        font-weight: 600;
+        text-decoration: none;
+        transition: all 0.3s ease;
+    }
+
+    .auth-footer a:hover {
+        color: #2980b9;
+        text-decoration: underline;
+    }
+
+    .demo-credentials {
+        background: #ecf0f1;
+        padding: 15px;
+        border-radius: 8px;
+        margin-top: 20px;
+        border-left: 4px solid #3498db;
+    }
+
+    .demo-credentials h6 {
+        color: #2c3e50;
+        font-weight: 700;
+        margin-bottom: 10px;
+    }
+
+    .demo-credentials p {
+        margin-bottom: 5px;
+        font-size: 0.9rem;
+    }
+
+    .demo-credentials code {
+        background: white;
+        padding: 2px 6px;
+        border-radius: 4px;
+        color: #e74c3c;
+    }
+
+    .input-icon {
+        position: relative;
+    }
+
+    .input-icon i {
+        position: absolute;
+        left: 15px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #3498db;
+        font-size: 1.1rem;
+    }
+
+    .input-icon .form-control {
+        padding-left: 45px;
+    }
+</style>
+
+<div class="auth-container">
+    <div class="auth-card">
+        <div class="auth-header">
+            <h2><i class="bi bi-box-arrow-in-right"></i> Login</h2>
+            <p>Access your library account</p>
+        </div>
+
+        <div class="auth-body">
+            <form method="post" asp-action="Login">
+                <div class="form-group">
+                    <label class="form-label" for="userName">
+                        <i class="bi bi-person"></i> Username
+                    </label>
+                    <div class="input-icon">
+                        <i class="bi bi-person"></i>
+                        <input class="form-control" id="userName" type="text" name="userName" required placeholder="Enter your username" />
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="password">
+                        <i class="bi bi-lock"></i> Password
+                    </label>
+                    <div class="input-icon">
+                        <i class="bi bi-lock"></i>
+                        <input class="form-control" id="password" type="password" name="password" required placeholder="Enter your password" />
+                    </div>
+                </div>
+
+                @if (!ViewData.ModelState.IsValid)
+                {
+                    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                        <i class="bi bi-exclamation-circle"></i>
+                        <strong>Login Failed</strong>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        @foreach (var modelState in ViewData.ModelState.Values)
+                        {
+                            @foreach (var error in modelState.Errors)
+                            {
+                                <div>@error.ErrorMessage</div>
+                            }
+                        }
+                    </div>
+                }
+
+                <button type="submit" class="btn btn-login">
+                    <i class="bi bi-box-arrow-in-right"></i> Login Now
+                </button>
+
+                <div class="demo-credentials">
+                    <h6><i class="bi bi-info-circle"></i> Demo Credentials</h6>
+                    <p><strong>Admin:</strong> <code>admin</code> / <code>Admin123!</code></p>
+                    <p><strong>User:</strong> <code>user1</code> / <code>User123!</code></p>
+                </div>
+            </form>
+        </div>
+
+        <div class="auth-footer">
+            <p>Don't have an account? <a href="/auth/register"><i class="bi bi-person-plus"></i> Register here</a></p>
+        </div>
+    </div>
+</div>

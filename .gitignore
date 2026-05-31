@@ -1,0 +1,99 @@
+# Build Results
+bin/
+obj/
+*.dll
+*.exe
+*.pdb
+*.cache
+
+# Visual Studio / VS Code
+.vscode/
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.userprefs
+.idea/
+
+# Debug & Release directories
+Debug/
+Release/
+
+# Dependencies
+packages/
+.nuget/
+node_modules/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Environment & Configuration
+appsettings.Development.json
+.env
+.env.local
+*.local.json
+
+# Logs
+*.log
+logs/
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
+*.swp
+*~
+.directory
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# User-specific files
+*.suo
+*.user
+*.userosscache
+*.VC.db
+
+# Publishing
+PublishProfiles/
+*.publish.xml
+*.pubxml
+
+# EF Core Migrations (optional - uncomment if needed)
+# Migrations/
+
+# Local database files
+*.db
+*.sqlite
+*.sqlite3
+
+# NuGet
+*.nupkg
+*.snupkg
+
+# Test Results
+TestResults/
+coverage/
+
+# Rider
+.rider/
+.idea/
+
+# ReSharper
+.resharper
+.resharper.user
+
+# Visual Studio cache/options
+.vs/
+
+# Build folder
+build/
+dist/

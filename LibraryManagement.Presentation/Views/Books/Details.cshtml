@@ -1,0 +1,223 @@
+@model LibraryManagement.Application.DTOs.BookDTO
+
+@{
+    ViewData["Title"] = Model.Title;
+}
+
+<style>
+    .book-detail-container {
+        max-width: 800px;
+        margin: 40px auto;
+    }
+
+    .book-header {
+        background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+        color: white;
+        padding: 40px;
+        border-radius: 10px;
+        margin-bottom: 30px;
+    }
+
+    .book-header h1 {
+        font-size: 2.5rem;
+        margin-bottom: 10px;
+    }
+
+    .book-meta {
+        display: flex;
+        gap: 20px;
+        flex-wrap: wrap;
+        margin-top: 20px;
+    }
+
+    .meta-item {
+        background: rgba(255,255,255,0.2);
+        padding: 10px 15px;
+        border-radius: 8px;
+        font-size: 0.95rem;
+    }
+
+    .book-card {
+        background: white;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        margin-bottom: 20px;
+    }
+
+    .info-section {
+        margin-bottom: 25px;
+    }
+
+    .info-section h4 {
+        color: #2c3e50;
+        font-weight: 700;
+        margin-bottom: 10px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .info-section p {
+        color: #7f8c8d;
+        line-height: 1.6;
+    }
+
+    .availability {
+        padding: 15px;
+        border-radius: 8px;
+        text-align: center;
+        font-weight: 600;
+    }
+
+    .available {
+        background: #d5f4e6;
+        color: #27ae60;
+    }
+
+    .unavailable {
+        background: #fadbd8;
+        color: #e74c3c;
+    }
+
+    .action-buttons {
+        display: flex;
+        gap: 10px;
+        margin-top: 20px;
+    }
+
+    .btn {
+        flex: 1;
+        padding: 12px;
+        border: none;
+        border-radius: 8px;
+        font-weight: 600;
+        cursor: pointer;
+        text-decoration: none;
+        text-align: center;
+    }
+
+    .btn-borrow {
+        background: #27ae60;
+        color: white;
+    }
+
+    .btn-back {
+        background: #ecf0f1;
+        color: #2c3e50;
+    }
+
+    .btn-edit {
+        background: #f39c12;
+        color: white;
+    }
+
+    .btn-delete {
+        background: #e74c3c;
+        color: white;
+    }
+
+    .btn-read {
+        background: #3498db;
+        color: white;
+    }
+
+    .book-cover {
+        text-align: center;
+        margin: 20px 0;
+    }
+
+    .book-cover img {
+        max-width: 250px;
+        max-height: 350px;
+        border-radius: 8px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    }
+</style>
+
+<div class="book-detail-container">
+    <div class="book-header">
+        <h1>@Model.Title</h1>
+        <div class="book-meta">
+            <span class="meta-item"><i class="bi bi-person"></i> @Model.AuthorName</span>
+            <span class="meta-item"><i class="bi bi-tag"></i> @Model.CategoryName</span>
+            <span class="meta-item"><i class="bi bi-calendar"></i> @Model.PublishedDate.Year</span>
+        </div>
+    </div>
+
+    <div class="book-card">
+        @if (!string.IsNullOrEmpty(Model.CoverImagePath))
+        {
+            <div class="book-cover">
+                <img src="@Model.CoverImagePath" alt="@Model.Title" />
+            </div>
+        }
+
+        <div class="info-section">
+            <h4><i class="bi bi-barcode"></i> ISBN</h4>
+            <p>@Model.ISBN</p>
+        </div>
+
+        <div class="info-section">
+            <h4><i class="bi bi-file-text"></i> Description</h4>
+            <p>@Model.Description</p>
+        </div>
+
+        <div class="info-section">
+            <h4><i class="bi bi-stack"></i> Availability</h4>
+            <div class="availability @(Model.AvailableCopies > 0 ? "available" : "unavailable")">
+                @if (Model.AvailableCopies > 0)
+                {
+                    <span><i class="bi bi-check-circle"></i> @Model.AvailableCopies of @Model.TotalCopies copies available</span>
+                }
+                else
+                {
+                    <span><i class="bi bi-x-circle"></i> Not available (0 of @Model.TotalCopies copies)</span>
+                }
+            </div>
+        </div>
+
+        @if (!string.IsNullOrEmpty(Model.BookUrl))
+        {
+            <div class="info-section">
+                <h4><i class="bi bi-link-45deg"></i> Read Online</h4>
+                <p>
+                    <a href="@Model.BookUrl" target="_blank" style="color: #3498db; text-decoration: none; font-weight: 600;">
+                        <i class="bi bi-external-link"></i> Click here to read this book online
+                    </a>
+                </p>
+            </div>
+        }
+
+        <div class="action-buttons">
+            <a href="/books/read/@Model.Id" class="btn btn-read">
+                <i class="bi bi-book-half"></i> Read Book
+            </a>
+
+            @if (Model.AvailableCopies > 0)
+            {
+                <form action="/books/borrow" method="post" style="flex: 1;">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="bookId" value="@Model.Id" />
+                    <button type="submit" class="btn btn-borrow w-100">
+                        <i class="bi bi-bookmark-plus"></i> Borrow Book
+                    </button>
+                </form>
+            }
+
+            @if (Context.Session.GetString("UserRole") == "Admin")
+            {
+                <a href="/books/edit/@Model.Id" class="btn btn-edit">
+                    <i class="bi bi-pencil-square"></i> Edit
+                </a>
+                <a href="/books/delete/@Model.Id" class="btn btn-delete">
+                    <i class="bi bi-trash"></i> Delete
+                </a>
+            }
+
+            <a href="/books" class="btn btn-back">
+                <i class="bi bi-arrow-left"></i> Back
+            </a>
+        </div>
+    </div>
+</div>

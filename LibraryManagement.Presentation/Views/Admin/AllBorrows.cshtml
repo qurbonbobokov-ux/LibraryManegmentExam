@@ -1,0 +1,187 @@
+@model IEnumerable<LibraryManagement.Application.DTOs.BorrowRecordDTO>
+
+@{
+    ViewData["Title"] = "All Borrow Records";
+}
+
+<style>
+    .list-container {
+        background: white;
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+    .list-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 30px;
+    }
+
+    .list-header h2 {
+        color: #2c3e50;
+        font-weight: 700;
+    }
+
+    .filters {
+        margin-bottom: 20px;
+        padding: 15px;
+        background: #f8f9fa;
+        border-radius: 8px;
+        display: flex;
+        gap: 15px;
+        align-items: center;
+        flex-wrap: wrap;
+    }
+
+    .filter-group {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .filter-group label {
+        font-weight: 600;
+        color: #2c3e50;
+    }
+
+    .filter-group select {
+        padding: 8px 12px;
+        border: 1px solid #bdc3c7;
+        border-radius: 6px;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    thead {
+        background: #f8f9fa;
+    }
+
+    th {
+        padding: 15px;
+        text-align: left;
+        font-weight: 600;
+        color: #2c3e50;
+        border-bottom: 2px solid #ecf0f1;
+    }
+
+    td {
+        padding: 15px;
+        border-bottom: 1px solid #ecf0f1;
+    }
+
+    tbody tr:hover {
+        background: #f8f9fa;
+    }
+
+    .status-badge {
+        display: inline-block;
+        padding: 6px 12px;
+        border-radius: 6px;
+        font-weight: 600;
+        font-size: 0.85rem;
+        text-align: center;
+    }
+
+    .status-borrowed {
+        background: #e8f8f5;
+        color: #27ae60;
+    }
+
+    .status-returned {
+        background: #eaf2f8;
+        color: #3498db;
+    }
+
+    .status-overdue {
+        background: #fadbd8;
+        color: #e74c3c;
+    }
+
+    .days-badge {
+        display: inline-block;
+        padding: 4px 8px;
+        border-radius: 4px;
+        font-weight: 600;
+        font-size: 0.85rem;
+        background: #f5f5f5;
+        color: #2c3e50;
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 60px 20px;
+        color: #7f8c8d;
+    }
+
+    .empty-state i {
+        font-size: 3rem;
+        color: #bdc3c7;
+        display: block;
+        margin-bottom: 15px;
+    }
+</style>
+
+<div class="list-container">
+    <div class="list-header">
+        <h2><i class="bi bi-book-half"></i> All Borrow Records</h2>
+    </div>
+
+    @if (Model?.Any() == true)
+    {
+        <table>
+            <thead>
+                <tr>
+                    <th><i class="bi bi-book"></i> Book Title</th>
+                    <th><i class="bi bi-person"></i> User</th>
+                    <th><i class="bi bi-calendar"></i> Borrow Date</th>
+                    <th><i class="bi bi-calendar"></i> Return Date</th>
+                    <th><i class="bi bi-hourglass"></i> Duration</th>
+                    <th><i class="bi bi-tag"></i> Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var record in Model)
+                {
+                    var returnDate = record.ReturnDate ?? DateTime.UtcNow;
+                    var days = (int)(returnDate - record.BorrowDate).TotalDays;
+                    var statusClass = record.Status == "Returned" ? "status-returned" :
+                                     record.Status == "Overdue" ? "status-overdue" : "status-borrowed";
+
+                    <tr>
+                        <td><strong>@record.BookTitle</strong></td>
+                        <td>@record.UserName</td>
+                        <td>@record.BorrowDate.ToString("MMM dd, yyyy")</td>
+                        <td>
+                            @if (record.ReturnDate.HasValue)
+                            {
+                                @record.ReturnDate.Value.ToString("MMM dd, yyyy")
+                            }
+                            else
+                            {
+                                <span class="text-muted">-</span>
+                            }
+                        </td>
+                        <td>
+                            <span class="days-badge">@days days</span>
+                        </td>
+                        <td>
+                            <span class="status-badge @statusClass">@record.Status</span>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+    else
+    {
+        <div class="empty-state">
+            <i class="bi bi-inbox"></i>
+            <p style="font-size: 1.1rem; margin-top: 15px;">No borrow records found</p>
+        </div>
+    }
+</div>

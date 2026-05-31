@@ -1,0 +1,113 @@
+@model LibraryManagement.Application.DTOs.AuthorDTO
+
+@{
+    ViewData["Title"] = "Add Author";
+}
+
+<style>
+    .form-container {
+        max-width: 600px;
+        margin: 40px auto;
+        background: white;
+        padding: 40px;
+        border-radius: 15px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    }
+
+    .form-header {
+        background: linear-gradient(135deg, #27ae60 0%, #229954 100%);
+        color: white;
+        padding: 30px;
+        margin: -40px -40px 30px -40px;
+        border-radius: 15px 15px 0 0;
+        text-align: center;
+    }
+
+    .form-group {
+        margin-bottom: 25px;
+    }
+
+    .form-label {
+        font-weight: 600;
+        color: #2c3e50;
+        margin-bottom: 8px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .form-control {
+        border: 2px solid #ecf0f1;
+        border-radius: 8px;
+        padding: 12px 15px;
+        font-size: 1rem;
+        width: 100%;
+    }
+
+    .form-control:focus {
+        border-color: #27ae60;
+        box-shadow: 0 0 15px rgba(39, 174, 96, 0.3);
+    }
+
+    .form-actions {
+        display: flex;
+        gap: 15px;
+        margin-top: 40px;
+    }
+
+    .btn-submit {
+        flex: 1;
+        padding: 15px;
+        background: linear-gradient(135deg, #27ae60, #229954);
+        border: none;
+        border-radius: 8px;
+        color: white;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    .btn-cancel {
+        flex: 1;
+        padding: 15px;
+        background: #ecf0f1;
+        border: none;
+        border-radius: 8px;
+        color: #2c3e50;
+        font-weight: 600;
+        cursor: pointer;
+        text-decoration: none;
+        text-align: center;
+    }
+</style>
+
+<div class="form-container">
+    <div class="form-header">
+        <h2><i class="bi bi-person-plus"></i> Add Author</h2>
+    </div>
+
+    <form method="post" asp-action="CreateAuthor">
+        <div class="form-group">
+            <label class="form-label">Name</label>
+            <input class="form-control" asp-for="Name" required />
+        </div>
+
+        <div class="form-group">
+            <label class="form-label">Email</label>
+            <input class="form-control" type="email" asp-for="Email" required />
+        </div>
+
+        <div class="form-group">
+            <label class="form-label">Phone</label>
+            <input class="form-control" asp-for="Phone" />
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn-submit">
+                <i class="bi bi-check-circle"></i> Add Author
+            </button>
+            <a href="/admin/authors" class="btn-cancel">
+                <i class="bi bi-x-circle"></i> Cancel
+            </a>
+        </div>
+    </form>
+</div>

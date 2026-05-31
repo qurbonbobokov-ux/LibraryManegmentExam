@@ -1,0 +1,110 @@
+@model LibraryManagement.Application.DTOs.CategoryDTO
+
+@{
+    ViewData["Title"] = "Edit Category";
+}
+
+<style>
+    .form-container {
+        max-width: 600px;
+        margin: 40px auto;
+        background: white;
+        padding: 40px;
+        border-radius: 15px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    }
+
+    .form-header {
+        background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);
+        color: white;
+        padding: 30px;
+        margin: -40px -40px 30px -40px;
+        border-radius: 15px 15px 0 0;
+        text-align: center;
+    }
+
+    .form-group {
+        margin-bottom: 25px;
+    }
+
+    .form-label {
+        font-weight: 600;
+        color: #2c3e50;
+        margin-bottom: 8px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .form-control {
+        border: 2px solid #ecf0f1;
+        border-radius: 8px;
+        padding: 12px 15px;
+        font-size: 1rem;
+        width: 100%;
+    }
+
+    .form-control:focus {
+        border-color: #f39c12;
+        box-shadow: 0 0 15px rgba(243, 156, 18, 0.3);
+    }
+
+    .form-actions {
+        display: flex;
+        gap: 15px;
+        margin-top: 40px;
+    }
+
+    .btn-submit {
+        flex: 1;
+        padding: 15px;
+        background: linear-gradient(135deg, #f39c12, #e67e22);
+        border: none;
+        border-radius: 8px;
+        color: white;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    .btn-cancel {
+        flex: 1;
+        padding: 15px;
+        background: #ecf0f1;
+        border: none;
+        border-radius: 8px;
+        color: #2c3e50;
+        font-weight: 600;
+        cursor: pointer;
+        text-decoration: none;
+        text-align: center;
+    }
+</style>
+
+<div class="form-container">
+    <div class="form-header">
+        <h2><i class="bi bi-pencil"></i> Edit Category</h2>
+    </div>
+
+    <form method="post" asp-action="EditCategory">
+        <div class="form-group">
+            <label class="form-label">Category Name</label>
+            <input class="form-control" asp-for="Name" required />
+            <span asp-validation-for="Name" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label class="form-label">Description</label>
+            <textarea class="form-control" asp-for="Description" rows="5"></textarea>
+            <span asp-validation-for="Description" class="text-danger"></span>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn-submit">
+                <i class="bi bi-check-circle"></i> Update Category
+            </button>
+            <a href="/admin/categories" class="btn-cancel">
+                <i class="bi bi-x-circle"></i> Cancel
+            </a>
+        </div>
+    </form>
+</div>

@@ -1,0 +1,270 @@
+@model IEnumerable<LibraryManagement.Application.DTOs.BorrowRecordDTO>
+
+@{
+    ViewData["Title"] = "My Borrowed Books";
+}
+
+<style>
+    .page-header {
+        background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+        color: white;
+        padding: 50px 20px;
+        border-radius: 15px;
+        margin-bottom: 40px;
+        animation: slideInDown 0.6s ease;
+    }
+
+    .borrow-card {
+        background: white;
+        padding: 25px;
+        border-radius: 15px;
+        margin-bottom: 20px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+        border-left: 5px solid #3498db;
+        position: relative;
+        overflow: hidden;
+        animation: fadeIn 0.6s ease;
+    }
+
+    .borrow-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: radial-gradient(circle at right, rgba(52, 152, 219, 0.1), transparent);
+        transition: left 0.6s ease;
+    }
+
+    .borrow-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 40px rgba(52, 152, 219, 0.2);
+        border-left-color: #27ae60;
+    }
+
+    .borrow-card:hover::before {
+        left: 100%;
+    }
+
+    .book-info {
+        display: flex;
+        justify-content: space-between;
+        align-items: start;
+        gap: 20px;
+    }
+
+    .book-details {
+        flex: 1;
+    }
+
+    .book-title {
+        font-size: 1.4rem;
+        font-weight: 700;
+        color: #2c3e50;
+        margin-bottom: 10px;
+    }
+
+    .book-meta {
+        display: flex;
+        gap: 20px;
+        margin: 15px 0;
+        flex-wrap: wrap;
+    }
+
+    .meta-item {
+        font-size: 0.95rem;
+        color: #7f8c8d;
+    }
+
+    .meta-label {
+        font-weight: 600;
+        color: #2c3e50;
+    }
+
+    .status-badge {
+        display: inline-block;
+        padding: 8px 15px;
+        border-radius: 20px;
+        font-weight: 600;
+        font-size: 0.9rem;
+        animation: pulse 2s ease-in-out infinite;
+    }
+
+    .status-active {
+        background: #d5f4e6;
+        color: #27ae60;
+        border: 2px solid #27ae60;
+    }
+
+    .status-returned {
+        background: #ecf0f1;
+        color: #7f8c8d;
+        border: 2px solid #bdc3c7;
+    }
+
+    .borrow-days {
+        background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);
+        color: white;
+        padding: 12px 20px;
+        border-radius: 10px;
+        text-align: center;
+        font-weight: 600;
+        min-width: 120px;
+        transition: all 0.4s ease;
+    }
+
+    .borrow-days:hover {
+        transform: scale(1.05);
+        box-shadow: 0 8px 20px rgba(243, 156, 18, 0.4);
+    }
+
+    .action-buttons {
+        margin-top: 15px;
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .btn-return {
+        background: linear-gradient(135deg, #27ae60, #229954);
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 8px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .btn-return:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(39, 174, 96, 0.4);
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 80px 20px;
+        animation: fadeIn 0.6s ease;
+    }
+
+    .empty-icon {
+        font-size: 4rem;
+        color: #bdc3c7;
+        margin-bottom: 20px;
+    }
+
+    .empty-text {
+        color: #7f8c8d;
+        font-size: 1.2rem;
+        margin-bottom: 20px;
+    }
+
+    @@keyframes slideInDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+
+    @@media (max-width: 768px) {
+        .book-info {
+            flex-direction: column;
+        }
+
+        .borrow-days {
+            width: 100%;
+        }
+
+        .action-buttons {
+            flex-direction: column;
+        }
+
+        .btn-return {
+            width: 100%;
+        }
+    }
+</style>
+
+<div class="page-header">
+    <h2><i class="bi bi-bookmark"></i> My Borrowed Books</h2>
+    <p>Manage your library borrowing history</p>
+</div>
+
+@if (Model?.Any() == true)
+{
+    @foreach (var borrow in Model)
+    {
+        <div class="borrow-card">
+            <div class="book-info">
+                <div class="book-details">
+                    <h4 class="book-title">@borrow.BookTitle</h4>
+                    <div class="book-meta">
+                        <div class="meta-item">
+                            <span class="meta-label"><i class="bi bi-calendar-event"></i> Borrowed:</span>
+                            @borrow.BorrowDate.ToString("MMM dd, yyyy")
+                        </div>
+                        @if (borrow.ReturnDate.HasValue)
+                        {
+                            <div class="meta-item">
+                                <span class="meta-label"><i class="bi bi-calendar-check"></i> Returned:</span>
+                                @borrow.ReturnDate.Value.ToString("MMM dd, yyyy")
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="meta-item">
+                                <span class="meta-label"><i class="bi bi-hourglass-split"></i> Days Borrowed:</span>
+                                <strong>@((DateTime.UtcNow - borrow.BorrowDate).Days) days</strong>
+                            </div>
+                        }
+                    </div>
+
+                    <div>
+                        @if (borrow.Status == "Borrowed")
+                        {
+                            <span class="status-badge status-active">
+                                <i class="bi bi-check-circle"></i> Currently Borrowed
+                            </span>
+                        }
+                        else
+                        {
+                            <span class="status-badge status-returned">
+                                <i class="bi bi-archive"></i> Returned
+                            </span>
+                        }
+                    </div>
+
+                    @if (borrow.Status == "Borrowed")
+                    {
+                        <div class="action-buttons">
+                            <form action="/books/return" method="post" style="flex: 1;">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="borrowId" value="@borrow.Id" />
+                                <button type="submit" class="btn-return">
+                                    <i class="bi bi-arrow-return-left"></i> Return Book
+                                </button>
+                            </form>
+                        </div>
+                    }
+                </div>
+
+                @if (borrow.Status == "Borrowed")
+                {
+                    <div class="borrow-days">
+                        <div><i class="bi bi-calendar-event"></i></div>
+                        <div>@((DateTime.UtcNow - borrow.BorrowDate).Days) days</div>
+                    </div>
+                }
+            </div>
+        </div>
+    }
+}
+else
+{
+    <div class="empty-state">
+        <div class="empty-icon">
+            <i class="bi bi-inbox"></i>
+        </div>
+        <p class="empty-text">You haven't borrowed any books yet.</p>
+        <a href="/books" class="btn btn-primary">
+            <i class="bi bi-search"></i> Browse Books
+        </a>
+    </div>
+}

@@ -1,0 +1,135 @@
+@model LibraryManagement.Application.DTOs.BookDTO
+
+@{
+    ViewData["Title"] = "Delete Book";
+}
+
+<style>
+    .confirmation-container {
+        max-width: 600px;
+        margin: 60px auto;
+        background: white;
+        padding: 40px;
+        border-radius: 15px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    }
+
+    .alert-danger-custom {
+        background: #fadbd8;
+        border-left: 4px solid #e74c3c;
+        padding: 20px;
+        border-radius: 8px;
+        margin-bottom: 30px;
+    }
+
+    .alert-danger-custom i {
+        color: #e74c3c;
+        margin-right: 10px;
+        font-size: 1.5rem;
+    }
+
+    .book-info {
+        background: #f8f9fa;
+        padding: 20px;
+        border-radius: 8px;
+        margin-bottom: 30px;
+    }
+
+    .info-row {
+        display: flex;
+        gap: 20px;
+        margin-bottom: 15px;
+    }
+
+    .info-label {
+        font-weight: 600;
+        color: #2c3e50;
+        min-width: 120px;
+    }
+
+    .info-value {
+        color: #7f8c8d;
+    }
+
+    .button-group {
+        display: flex;
+        gap: 15px;
+    }
+
+    .btn-delete {
+        flex: 1;
+        padding: 15px;
+        background: #e74c3c;
+        border: none;
+        border-radius: 8px;
+        color: white;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    .btn-delete:hover {
+        background: #c0392b;
+    }
+
+    .btn-cancel {
+        flex: 1;
+        padding: 15px;
+        background: #ecf0f1;
+        border: none;
+        border-radius: 8px;
+        color: #2c3e50;
+        font-weight: 600;
+        cursor: pointer;
+        text-decoration: none;
+        text-align: center;
+    }
+</style>
+
+<div class="confirmation-container">
+    <h2 style="color: #e74c3c; margin-bottom: 20px;">
+        <i class="bi bi-exclamation-triangle"></i> Delete Book
+    </h2>
+
+    <div class="alert-danger-custom">
+        <i class="bi bi-exclamation-circle"></i>
+        <strong>Warning:</strong> This action cannot be undone. All borrowing records associated with this book will be affected.
+    </div>
+
+    <div class="book-info">
+        <div class="info-row">
+            <span class="info-label"><i class="bi bi-book"></i> Title:</span>
+            <span class="info-value">@Model.Title</span>
+        </div>
+        <div class="info-row">
+            <span class="info-label"><i class="bi bi-barcode"></i> ISBN:</span>
+            <span class="info-value">@Model.ISBN</span>
+        </div>
+        <div class="info-row">
+            <span class="info-label"><i class="bi bi-person"></i> Author:</span>
+            <span class="info-value">@Model.AuthorName</span>
+        </div>
+        <div class="info-row">
+            <span class="info-label"><i class="bi bi-tag"></i> Category:</span>
+            <span class="info-value">@Model.CategoryName</span>
+        </div>
+        <div class="info-row">
+            <span class="info-label"><i class="bi bi-stack"></i> Copies:</span>
+            <span class="info-value">@Model.TotalCopies / @Model.AvailableCopies</span>
+        </div>
+    </div>
+
+    <p style="color: #7f8c8d; margin-bottom: 30px; text-align: center;">
+        Are you sure you want to delete this book?
+    </p>
+
+    <form method="post" asp-action="DeleteConfirmed" asp-route-id="@Model.Id">
+        <div class="button-group">
+            <button type="submit" class="btn-delete">
+                <i class="bi bi-trash"></i> Delete Book
+            </button>
+            <a href="/books" class="btn-cancel">
+                <i class="bi bi-x-circle"></i> Cancel
+            </a>
+        </div>
+    </form>
+</div>
